@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#2563eb">
+
+    <title>CampusCare</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+</head>
+
+<body>
+
+    <!-- ================= LANDING PAGE ================= -->
+
+    <div id="landingPage">
+
+        <header class="navbar">
+
+            <div class="logo">
+                🏫 <span>CampusCare</span>
+            </div>
+
+            <button class="login-btn" onclick="showLogin()">
+                Login
+            </button>
+
+        </header>
+
+
+        <section class="hero">
+
+            <div class="hero-content">
+
+                <div class="badge">
+                    🎓 Smart Campus Management
+                </div>
+
+                <h1>
+                    Report Campus Problems.
+                    <span>Get Them Resolved.</span>
+                </h1>
+
+                <p>
+                    CampusCare provides students with a simple and
+                    transparent way to report campus problems and
+                    track their resolution.
+                </p>
+
+                <div class="hero-buttons">
+
+                    <button class="primary-btn" onclick="showLogin()">
+                        📝 Report a Problem
+                    </button>
+
+                    <button class="secondary-btn" onclick="showLogin()">
+                        📋 Track Complaint
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <section class="features">
+
+            <h2>How CampusCare Works</h2>
+
+            <p class="section-subtitle">
+                Making campus problem reporting simple.
+            </p>
+
+
+            <div class="feature-grid">
+
+                <div class="feature-card">
+
+                    <div class="feature-icon">📝</div>
+
+                    <h3>Submit Complaint</h3>
+
+                    <p>
+                        Report problems related to classrooms,
+                        infrastructure, cleanliness and more.
+                    </p>
+
+                </div>
+
+
+                <div class="feature-card">
+
+                    <div class="feature-icon">🔄</div>
+
+                    <h3>Track Progress</h3>
+
+                    <p>
+                        Monitor your complaint from submission
+                        until resolution.
+                    </p>
+
+                </div>
+
+
+                <div class="feature-card">
+
+                    <div class="feature-icon">✅</div>
+
+                    <h3>Get Resolution</h3>
+
+                    <p>
+                        College administrators can manage and
+                        resolve reported issues.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <footer>
+
+            <p>
+                © 2026 CampusCare | Smart Campus Complaint Management
+            </p>
+
+        </footer>
+
+    </div>
+
+
+
+    <!-- ================= LOGIN MODAL ================= -->
+
+    <div id="loginModal" class="modal">
+
+        <div class="modal-box">
+
+            <button class="close-btn" onclick="closeLogin()">
+                ×
+            </button>
+
+            <div class="login-icon">
+                🏫
+            </div>
+
+            <h2>Welcome to CampusCare</h2>
+
+            <p>Login to your student account</p>
+
+
+            <input
+                type="email"
+                id="email"
+                placeholder="College email address"
+            >
+
+
+            <input
+                type="password"
+                id="password"
+                placeholder="Password"
+            >
+
+
+            <button
+                class="primary-btn full-btn"
+                onclick="login()"
+            >
+                Login
+            </button>
+
+
+            <p class="register-text">
+
+                Don't have an account?
+
+                <span onclick="register()">
+                    Register
+                </span>
+
+            </p>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- ================= STUDENT DASHBOARD ================= -->
+
+    <div id="dashboardPage" class="dashboard-page">
+
+
+        <!-- SIDEBAR -->
+
+        <aside class="sidebar">
+
+            <div class="sidebar-logo">
+                🏫 CampusCare
+            </div>
+
+
+            <div class="student-mini">
+
+                <div class="avatar">
+                    S
+                </div>
+
+                <div>
+                    <strong id="sidebarEmail">
+                        Student
+                    </strong>
+
+                    <small>
+                        Student Account
+                    </small>
+                </div>
+
+            </div>
+
+
+            <nav class="side-nav">
+
+                <button
+                    class="nav-item active"
+                    onclick="showDashboardSection('dashboard')"
+                >
+                    🏠
+                    <span>Dashboard</span>
+                </button>
+
+
+                <button
+                    class="nav-item"
+                    onclick="showDashboardSection('complaints')"
+                >
+                    📋
+                    <span>My Complaints</span>
+                </button>
+
+
+                <button
+                    class="nav-item"
+                    onclick="showDashboardSection('newComplaint')"
+                >
+                    📝
+                    <span>New Complaint</span>
+                </button>
+
+
+                <button
+                    class="nav-item"
+                    onclick="showDashboardSection('statistics')"
+                >
+                    📊
+                    <span>Statistics</span>
+                </button>
+
+            </nav>
+
+
+            <button class="logout-btn" onclick="logout()">
+                🚪 Logout
+            </button>
+
+        </aside>
+
+
+
+        <!-- MAIN CONTENT -->
+
+        <main class="dashboard-main">
+
+
+            <!-- TOP BAR -->
+
+            <header class="dashboard-header">
+
+                <div class="header-left">
+
+                    <button
+                        class="mobile-menu"
+                        onclick="toggleSidebar()"
+                    >
+                        ☰
+                    </button>
+
+                    <h2>Student Dashboard</h2>
+
+                    <p>
+                        Manage and track your campus complaints.
+                    </p>
+
+                </div>
+
+
+                <div class="header-user">
+
+                    <div class="notification-wrapper">
+                        <button class="notification" onclick="toggleNotifications()">
+                            🔔
+                            <span id="notificationCount">0</span>
+                        </button>
+                        <div id="notificationPanel" class="notification-panel">
+                            <div class="notification-header"><div>
+                                <strong>Notifications</strong>
+                                <small id="notificationSubtitle">Your latest updates</small>
+                            </div>
+                            <button onclick="markAllNotificationsRead()" class="mark-read-btn">
+                                Mark all as read
+                            </button>
+                        </div>
+                        <div id="notificationList" class="notification-list"></div>
+                    </div>
+                </div>
+
+                    <div class="header-avatar" onclick="openProfile()" title="My Profile">
+                        S
+                    </div>
+
+                </div>
+
+            </header>
+
+
+
+            <!-- DASHBOARD SECTION -->
+
+            <section id="dashboardSection" class="dashboard-section">
+
+
+                <div class="welcome-card">
+
+                    <div>
+
+                        <p class="small-label">
+                            CAMPUSCARE
+                        </p>
+
+                        <h1>
+                            Good morning, Student 👋
+                        </h1>
+
+                        <p>
+                            Help make your campus better by
+                            reporting problems and tracking
+                            their progress.
+                        </p>
+
+                        <button
+                            class="primary-btn"
+                            onclick="showDashboardSection('newComplaint')"
+                        >
+                            + Report a Problem
+                        </button>
+
+                    </div>
+
+                    <div class="welcome-icon">
+                        🏫
+                    </div>
+
+                </div>
+
+                <!-- CAMPUS ANNOUNCEMENTS -->
+                <div class="section-card student-announcements-card">
+                    <div class="section-heading">
+                        <div>
+                            <h2>📢 Campus Announcements</h2>
+                            <p>Latest updates from the campus administration.</p>
+                        </div>
+                    </div>
+                    <div id="studentAnnouncementsList">
+                        <div class="empty-state">
+                            Loading announcements...
+                        </div>
+                    </div>
+                </div>
+
+                <!-- STAT CARDS -->
+
+                <div class="stats-grid">
+
+                    <div class="stat-card">
+
+                        <div class="stat-icon blue">
+                            📋
+                        </div>
+
+                        <div>
+
+                            <span>Total Complaints</span>
+
+                            <strong>8</strong>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="stat-card">
+
+                        <div class="stat-icon orange">
+                            ⏳
+                        </div>
+
+                        <div>
+
+                            <span>Pending</span>
+
+                            <strong>3</strong>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="stat-card">
+
+                        <div class="stat-icon purple">
+                            🔄
+                        </div>
+
+                        <div>
+
+                            <span>In Progress</span>
+
+                            <strong>2</strong>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="stat-card">
+
+                        <div class="stat-icon green">
+                            ✅
+                        </div>
+
+                        <div>
+
+                            <span>Resolved</span>
+
+                            <strong>3</strong>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- RECENT COMPLAINTS -->
+
+                <div class="section-card">
+
+                    <div class="section-heading">
+
+                        <div>
+
+                            <h2>Recent Complaints</h2>
+
+                            <p>
+                                Your latest campus reports
+                            </p>
+
+                        </div>
+
+                        <button
+                            class="view-btn"
+                            onclick="showDashboardSection('complaints')"
+                        >
+                            View All
+                        </button>
+
+                    </div>
+
+
+                    <div class="complaint-list" id="recentComplaintsList"></div>
+
+                </div>
+
+
+            </section>
+
+
+
+            <!-- MY COMPLAINTS -->
+
+            <section
+                id="complaintsSection"
+                class="dashboard-section hidden-section"
+            >
+
+                <div class="page-title">
+
+                    <h1>My Complaints</h1>
+
+                    <p>
+                        View and track all your complaints.
+                    </p>
+
+                </div>
+
+
+                <div class="section-card">
+                    <div class="complaint-list" id="myComplaintsList"></div>
+                </div>
+
+            </section>
+
+
+
+            <!-- NEW COMPLAINT -->
+
+            <section
+                id="newComplaintSection"
+                class="dashboard-section hidden-section"
+            >
+
+                <div class="page-title">
+
+                    <h1>Report a Problem</h1>
+
+                    <p>
+                        Tell us about an issue on campus.
+                    </p>
+
+                </div>
+
+
+                <div class="form-card">
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+
+                            <label>
+                                Complaint Title
+                            </label>
+
+                            <input
+                                type="text"
+                                id="complaintTitle"
+                                placeholder="Example: Classroom fan not working"
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label>
+                                Category
+                            </label>
+
+                            <select id="complaintCategory">
+                                <option value="">Select category</option>
+                                <option value="Electrical">Electrical</option>
+                                <option value="Plumbing">Plumbing</option>
+                                <option value="Cleanliness">Cleanliness</option>
+                                <option value="Furniture">Furniture</option>
+                                <option value="Infrastructure">Infrastructure</option>
+                                <option value="Other">Other</option>
+                            </select>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label>
+                                Location
+                            </label>
+
+                            <input
+                                type="text"
+                                id="complaintLocation"
+                                placeholder="Example: Room 204"
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label>
+                                Priority
+                            </label>
+
+                            <select id="complaintPriority">
+                                <option value="Normal">Normal</option>
+                                <option value="High">High</option>
+                                <option value="Urgent">Urgent</option>
+                            </select>
+
+                        </div>
+
+
+                        <div class="form-group full-width">
+
+                            <label>
+                                Describe the problem
+                            </label>
+
+                            <textarea
+                                id="complaintDescription"
+                                rows="6"
+                                placeholder="Describe the issue in detail..."
+                            ></textarea>
+
+                        </div>
+
+
+                        <div class="form-group full-width">
+
+                            <label>
+                                Add Photo
+                            </label>
+
+                            <div class="upload-box">
+
+                                📷
+
+                                <span>
+                                    Click to upload an image
+                                </span>
+
+                                <input type="file" accept="image/*">
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <button
+                        class="primary-btn submit-btn"
+                        onclick="submitComplaint()"
+                    >
+                        Submit Complaint
+                    </button>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- STATISTICS -->
+
+            <section
+                id="statisticsSection"
+                class="dashboard-section hidden-section"
+            >
+
+                <div class="page-title">
+
+                    <h1>Complaint Statistics</h1>
+
+                    <p>
+                        Overview of your complaint activity.
+                    </p>
+
+                </div>
+
+
+                <div class="statistics-card">
+                    <!-- RESOLVED -->
+                    <div class="progress-item">
+                        <div>
+                            <span>Resolved</span>
+                            <strong id="resolvedPercentage">0%</strong>
+                        </div>
+                        <div class="progress">
+                            <div id="resolvedProgress" class="progress-fill resolved-fill"
+                            style="width: 0%;">
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- IN PROGRESS -->
+                <div class="progress-item">
+                    <div>
+                        <span>In Progress</span>
+                        <strong id="inProgressPercentage">0%</strong>
+                    </div>
+                    <div class="progress">
+                        <div id="inProgressProgress" class="progress-fill in-progress-fill"
+                        style="width: 0%;">
+                    </div>
+                </div>
+            </div>
+            
+            <!-- PENDING -->
+            <div class="progress-item">
+                <div>
+                    <span>Pending</span>
+                    <strong id="pendingPercentage">0%</strong>
+                </div>
+                <div class="progress">
+                    <div id="pendingProgress" class="progress-fill pending-fill"
+                    style="width: 0%;">
+                </div>
+            </div>
+        </div>
+    </div>
+
+            </section>
+
+
+        </main>
+
+    </div>
+
+    <!-- ================= ADMIN DASHBOARD ================= -->
+    <div id="adminPage" class="dashboard-page" style="display:none;">
+        <aside class="sidebar">
+            <div class="sidebar-logo">🏫 CampusCare</div>
+            <div class="student-mini">
+                <div class="avatar">A</div>
+                <div>
+                    <strong>Administrator</strong>
+                    <small>Admin Account</small>
+                </div>
+            </div>
+            
+            <nav class="side-nav">
+                <button class="nav-item active" onclick="showAdminSection('dashboard')">
+                    📊
+                    <span>Admin Dashboard</span>
+                </button>
+                <button class="nav-item" onclick="showAdminSection('complaints')">
+                    📋
+                    <span>All Complaints</span>
+                </button>
+                <button class="nav-item" onclick="showAdminSection('announcements')">
+                    📢
+                    <span>Announcements</span>
+                </button>
+            </nav>
+            <button class="logout-btn" onclick="logout()">
+                🚪 Logout
+            </button>
+        </aside>
+        
+        <main class="dashboard-main">
+            <header class="dashboard-header">
+                <div class="header-left">
+                    <button class="mobile-menu" onclick="toggleSidebar()">
+                        ☰
+                    </button>
+                <div>
+                    <h2>Admin Dashboard</h2>
+                    <p>Manage and monitor campus complaints.</p>
+                </div>
+                <div class="header-user">
+                    <div class="header-avatar">A</div>
+                </div>
+                </div>
+            </header>
+
+
+        <!-- ADMIN STATISTICS -->
+        <section id="dashboard" class="dashboard-section">
+            <div class="welcome-card">
+                <div>
+                    <p class="small-label">CAMPUSCARE ADMINISTRATION</p>
+
+                    <h1>
+                        Welcome, Administrator 👋
+                    </h1>
+
+                    <p>
+                        Monitor student complaints and
+                        manage their resolution.
+                    </p>
+
+                </div>
+
+                <div class="welcome-icon">
+                    👨‍💼
+                </div>
+
+            </div>
+
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+
+                    <div class="stat-icon blue">
+                        📋
+                    </div>
+
+                    <div>
+                        <span>Total Complaints</span>
+                        <strong id="adminTotal">0</strong>
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon orange">
+                        ⏳
+                    </div>
+
+                    <div>
+                        <span>Pending</span>
+                        <strong id="adminPending">0</strong>
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon purple">
+                        🔄
+                    </div>
+
+                    <div>
+                        <span>In Progress</span>
+                        <strong id="adminInProgress">0</strong>
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon green">
+                        ✅
+                    </div>
+
+                    <div>
+                        <span>Resolved</span>
+                        <strong id="adminResolved">0</strong>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+<!-- CAMPUS ANNOUNCEMENTS -->
+<section id="announcements" class="dashboard-section">
+
+    <div class="section-card">
+
+        <div class="section-heading">
+            <div>
+                <h2>📢 Campus Announcements</h2>
+                <p>Create announcements for students.</p>
+            </div>
+        </div>
+
+        <div class="announcement-form">
+
+            <input
+                type="text"
+                id="announcementTitle"
+                placeholder="Announcement title"
+            >
+
+            <textarea
+                id="announcementMessage"
+                placeholder="Write your announcement..."
+                rows="4"
+            ></textarea>
+
+            <button
+                class="primary-btn"
+                onclick="createAnnouncement()"
+            >
+                📢 Publish Announcement
+            </button>
+
+        </div>
+
+    </div>
+
+    <div class="section-card">
+
+        <div class="section-heading">
+            <div>
+                <h2>Recent Announcements</h2>
+                <p>Announcements currently visible to students.</p>
+            </div>
+        </div>
+
+        <div id="adminAnnouncementsList">
+            <div class="empty-state">
+                Loading announcements...
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ALL COMPLAINTS -->
+<section id="complaints" class="dashboard-section">
+
+    <div class="section-card">
+
+        <div class="section-heading">
+
+            <div>
+                <h2>All Student Complaints</h2>
+
+                <p>
+                    Review complaints submitted by students.
+                </p>
+            </div>
+
+        </div>
+
+
+        <!-- SEARCH & FILTERS -->
+        <div class="complaint-filters">
+
+            <input
+                type="text"
+                id="adminComplaintSearch"
+                placeholder="🔎 Search complaints or student email..."
+                oninput="filterAdminComplaints()"
+            >
+
+            <select
+                id="adminStatusFilter"
+                onchange="filterAdminComplaints()"
+            >
+                <option value="all">All Status</option>
+                <option value="Pending">🟠 Pending</option>
+                <option value="In Progress">🔵 In Progress</option>
+                <option value="Resolved">🟢 Resolved</option>
+            </select>
+
+            <select
+                id="adminCategoryFilter"
+                onchange="filterAdminComplaints()"
+            >
+                <option value="all">All Categories</option>
+                <option value="Cleanliness">Cleanliness</option>
+                <option value="Plumbing">Plumbing</option>
+                <option value="Electrical">Electrical</option>
+                <option value="Infrastructure">Infrastructure</option>
+                <option value="Furniture">Furniture</option>
+                <option value="Other">Other</option>
+            </select>
+
+        </div>
+
+
+        <!-- COMPLAINTS LIST -->
+        <div
+            id="adminComplaintsList"
+            class="complaint-list"
+        >
+
+            <div class="empty-state">
+                Loading complaints...
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+    <script type="module" src="script.js"></script>
+
+    <!-- ================= PROFILE MODAL ================= -->
+     <div id="profileModal" class="modal">
+        <div class="modal-box profile-box">
+            <button class="close-btn" onclick="closeProfile()">×</button>
+            <div class="login-icon">👤</div>
+            <h2>My Profile</h2>
+            <p>Student Account</p>
+            <div class="profile-details">
+                <div class="profile-item">
+                    <span>📧 Email</span>
+                    <strong id="profileEmail">Student</strong>
+                </div>
+                <div class="profile-item">
+                    <span>🎓 Account Type</span>
+                    <strong>Student</strong>
+                </div>
+                <div class="profile-item">
+                    <span>🔐 Account Status</span>
+                    <strong>Active</strong>
+                </div>
+            </div>
+            <button class="primary-btn full-btn" onclick="logout()">🚪 Logout</button>
+        </div>
+    </div>
+
+<!-- ========================================
+     COMPLAINT DETAILS MODAL
+======================================== -->
+
+<div id="complaintDetailsModal" class="complaint-details-modal">
+
+    <div class="complaint-details-card">
+
+        <button
+            class="complaint-details-close"
+            onclick="closeComplaintDetails()"
+        >
+            ×
+        </button>
+
+        <div id="complaintDetailsContent">
+            <!-- Complaint details will load here -->
+        </div>
+
+    </div>
+
+</div>
+</body>
+
+</html>
